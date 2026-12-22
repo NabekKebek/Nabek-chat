@@ -1,0 +1,11 @@
+# Fichiers locaux sensibles (jamais envoyés sur GitHub)
+.env
+*.log
+*.sqlite
+
+# Dossiers temporaires
+.DS_Store
+Thumbs.db
+
+# Sauvegardes locales
+backup_*.json

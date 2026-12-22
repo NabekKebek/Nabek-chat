@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin — Neka Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Panneau admin -->
+    <div class="admin-container">
+        
+        <!-- Sidebar -->
+        <div class="admin-sidebar">
+            <h2>🔐 Admin Neka</h2>
+            <button class="actif" onclick="ouvrirOnglet('conversation')">💬 Conversation</button>
+            <button onclick="ouvrirOnglet('liens')">🔗 Générateur de liens</button>
+            <button onclick="ouvrirOnglet('urgence')" class="urgence">🚨 URGENCE</button>
+        </div>
+
+        <!-- Contenu -->
+        <div class="admin-contenu">
+
+            <!-- Onglet 1 : Conversation -->
+            <div class="onglet actif" id="onglet-conversation">
+                <h2>💬 Journal de conversation</h2>
+                <p style="color: var(--text-gray); margin-bottom: 20px;">
+                    Toutes les conversations chiffrées sont enregistrées ici. 
+                    Cliquez sur "Sauvegarder" pour télécharger un fichier .json chiffré.
+                </p>
+
+                <div class="form-group">
+                    <label>Sélectionner une session :</label>
+                    <select id="select-room">
+                        <option value="">-- Choisir une session --</option>
+                    </select>
+                </div>
+
+                <div class="journal-conversation" id="journal-conversation">
+                    <p style="color: var(--text-gray); text-align: center;">
+                        Sélectionnez une session pour voir la conversation.
+                    </p>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <button class="btn-principal" onclick="sauvegarderConversation()">
+                        💾 Sauvegarder la conversation (fichier .json chiffré)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Onglet 2 : Générateur de liens -->
+            <div class="onglet" id="onglet-liens">
+                <h2>🔗 Générateur de liens d'invitation</h2>
+                <p style="color: var(--text-gray); margin-bottom: 20px;">
+                    Chaque lien est unique, temporaire et utilisable une seule fois.
+                </p>
+
+                <div class="form-group">
+                    <label>Durée de validité du lien :</label>
+                    <select id="duree-lien">
+                        <option value="1">1 heure</option>
+                        <option value="6">6 heures</option>
+                        <option value="24" selected>24 heures</option>
+                        <option value="72">3 jours</option>
+                    </select>
+                </div>
+
+                <button class="btn-principal" onclick="genererLien()">
+                    🔗 Générer un nouveau lien d'invitation
+                </button>
+
+                <div class="lien-gener" id="lien-gener">
+                    <p style="margin-bottom: 10px; color: var(--text-gray);">
+                        Copiez ce lien et envoyez-le à la personne de votre choix :
+                    </p>
+                    <input type="text" id="lien-output" readonly onclick="this.select()">
+                    <button class="btn-principal" onclick="copierLien()" style="margin-top: 10px;">
+                        📋 Copier dans le presse-papier
+                    </button>
+                </div>
+            </div>
+
+            <!-- Onglet 3 : Urgence -->
+            <div class="onglet" id="onglet-urgence">
+                <h2>🚨 Mode urgence</h2>
+                <p style="color: var(--accent-red); margin-bottom: 20px; font-size: 1.1em;">
+                    ⚠️ ATTENTION : Cliquer sur le bouton ci-dessous va :
+                </p>
+                <ul style="color: var(--text-gray); margin-bottom: 20px; padding-left: 20px;">
+                    <li>Fermer votre chat et celui de l'invité</li>
+                    <li>Déconnecter toutes les sessions</li>
+                    <li>Invalider le lien d'invitation</li>
+                    <li>Supprimer la conversation de la mémoire</li>
+                </ul>
+
+                <button class="btn-danger" onclick="arretUrgence()">
+                    🛑 COUPER TOUT — ARRÊT D'URGENCE
+                </button>
+
+                <div id="journal-urgence" style="margin-top: 20px; padding: 15px; background-color: var(--bg-dark); border-radius: 6px;">
+                    <p style="color: var(--text-gray);">
+                        Aucune action d'urgence enregistrée.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Indicateurs de performance -->
+    <div class="indicateurs-panel">
+        <div class="indicateur-item">
+            <label>📡 Bande passante</label>
+            <div class="indicateur-barre">
+                <div class="fill fill-bandwidth" id="barre-bw" style="width: 0%"></div>
+            </div>
+            <div class="indicateur-valeur" id="valeur-bw">0 ko/s</div>
+        </div>
+        <div class="indicateur-item">
+            <label>🌡️ Température CPU</label>
+            <div class="indicateur-barre">
+                <div class="fill fill-cpu" id="barre-cpu" style="width: 0%"></div>
+            </div>
+            <div class="indicateur-valeur" id="valeur-cpu">-- °C</div>
+        </div>
+        <div class="indicateur-item">
+            <label>💾 RAM utilisée</label>
+            <div class="indicateur-barre">
+                <div class="fill fill-ram" id="barre-ram" style="width: 0%"></div>
+            </div>
+            <div class="indicateur-valeur" id="valeur-ram">0 Mo</div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="crypto.js"></script>
+    <script src="admin.js"></script>
+
+</body>
+</html>

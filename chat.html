@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Sécurisé — Neka</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Page de chargement (avant de rejoindre le chat) -->
+    <div class="loading-page" id="loading-page">
+        <div class="spinner"></div>
+        <p>Vérification de l'invitation...</p>
+    </div>
+
+    <!-- Chat principal (caché au début) -->
+    <div class="chat-container" id="chat-container" style="display:none;">
+        <div class="chat-header">
+            <h1>🔒 Chat sécurisé</h1>
+            <span class="status" id="status-connexion">Connexion...</span>
+        </div>
+
+        <div id="chat-messages"></div>
+
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Tapez votre message..." autocomplete="off">
+            <button id="chat-send">Envoyer</button>
+        </div>
+    </div>
+
+    <!-- Alarme d'intrusion -->
+    <div class="alarme-overlay" id="alarme-overlay"></div>
+    <div class="alarme-text" id="alarme-text">⚠️ INTRUSION DÉTECTÉE ⚠️</div>
+
+    <!-- Sirene de police québécoise (boucle) -->
+    <audio id="sirene-audio" loop>
+        <source src="sirene.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="crypto.js"></script>
+    <script src="chat.js"></script>
+
+</body>
+</html>
