@@ -5,8 +5,9 @@
     // ============================================
     // CONFIGURATION — À MODIFIER AVEC VOS VALEURS
     // ============================================
-    const SUPABASE_URL = 'https://axriebhjleqbenktnktx.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable___tHfu7nYcP612udiyP7og_KpNHS31g';
+const SUPABASE_URL = 'https://wxrfeprrfyofutfqlkjc.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_iWbGcT8KZId2EivZLy4wfw_k4SGpIYB';
+const SUPABASE_SERVICE_KEY = 'sb_secret_8hELYrjePFK1e2dcMMeppQ_ruQ5cODY';
     // ============================================
 
     const monClientSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
